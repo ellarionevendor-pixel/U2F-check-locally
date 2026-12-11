@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KeyLab · Accounts &amp; Security Keys</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="bg" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+</div>
+
+<main class="card">
+    <header class="top">
+        <div class="logo">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="7.5" cy="15.5" r="5.5"/>
+                <path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/>
+            </svg>
+        </div>
+        <div>
+            <h1>KeyLab</h1>
+            <p class="sub">Accounts with optional security keys</p>
+        </div>
+    </header>
+
+    <!-- Shared status area -->
+    <div class="stage" id="stage" data-state="idle">
+        <span class="ring r1"></span>
+        <span class="ring r2"></span>
+        <span class="ring r3"></span>
+        <div class="orb">
+            <svg class="icon icon-key" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="7.5" cy="15.5" r="5.5"/>
+                <path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/>
+            </svg>
+            <svg class="icon icon-ok" viewBox="0 0 24 24" aria-hidden="true">
+                <path class="draw" d="M5 12.5l4.5 4.5L19 7.5"/>
+            </svg>
+            <svg class="icon icon-err" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18"/>
+            </svg>
+            <span class="spinner"></span>
+        </div>
+    </div>
+
+    <h2 id="statusTitle" class="status-title" aria-live="polite">Welcome</h2>
+    <p id="statusDetail" class="status-detail">Sign in or create an account.</p>
+
+    <!-- ============ VIEW: sign in / create account ============ -->
+    <section id="view-auth" class="view">
+        <nav class="tabs" id="modeTabs" data-active="login" role="tablist">
+            <button type="button" class="tab active" data-mode="login" role="tab">Sign in</button>
+            <button type="button" class="tab" data-mode="signup" role="tab">Create account</button>
+            <span class="tab-indicator"></span>
+        </nav>
+
+        <form id="authForm" novalidate>
+            <fieldset id="authFields">
+                <label class="field">
+                    <span>Account name</span>
+                    <input id="username" name="username" type="text" autocomplete="username"
+                           autocapitalize="off" spellcheck="false" maxlength="32"
+                           placeholder="e.g. max" required>
+                </label>
+
+                <label class="field">
+                    <span>Password</span>
+                    <div class="pw">
+                        <input id="password" name="password" type="password"
+                               autocomplete="current-password" maxlength="128"
+                               placeholder="At least 8 characters" required>
+                        <button type="button" class="pw-toggle" id="togglePw">Show</button>
+                    </div>
+                </label>
+
+                <div class="collapse" id="signupExtra" inert>
+                    <div>
+                        <label class="field">
+                            <span>Confirm password</span>
+                            <input id="confirm" type="password" autocomplete="new-password"
+                                   maxlength="128" placeholder="Repeat password">
+                        </label>
+                        <p class="note">
+                            Security key: <b>optional</b>. You can add one right after
+                            creating the account, or later from your profile.
+                        </p>
+                    </div>
+                </div>
+
+                <button class="btn primary" id="submitButton" type="submit">Sign in</button>
+            </fieldset>
+        </form>
+    </section>
+
+    <!-- ============ VIEW: security key step at sign-in ============ -->
+    <section id="view-loginkey" class="view">
+        <div class="actions">
+            <button id="loginKeyButton" class="btn primary" type="button">Use security key</button>
+            <button id="loginKeyCancel" class="btn ghost" type="button">Back</button>
+        </div>
+    </section>
+
+    <!-- ============ VIEW: offer to add a key after sign-up ============ -->
+    <section id="view-offerkey" class="view">
+        <div class="actions">
+            <button id="offerAddButton" class="btn primary" type="button">Add a security key</button>
+            <button id="offerSkipButton" class="btn ghost" type="button">Skip for now</button>
+        </div>
+    </section>
+
+    <!-- ============ VIEW: dashboard / profile ============ -->
+    <section id="view-dash" class="view">
+        <div class="profile-head">
+            <div class="avatar" id="avatar">?</div>
+            <div>
+                <h2 id="profileName" class="profile-name">—</h2>
+                <p id="profileSince" class="sub">—</p>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <span class="stat-num" id="statKeys">0</span>
+                <span class="stat-label">Security keys</span>
+            </div>
+            <div class="stat">
+                <span class="stat-num" id="statTwoStep">Off</span>
+                <span class="stat-label">2-step sign-in</span>
+            </div>
+        </div>
+
+        <h3 class="section-title">Security keys</h3>
+        <ul id="keyList" class="key-list"></ul>
+        <p id="emptyKeys" class="empty" hidden>No security keys yet. Add one for 2-step sign-in.</p>
+
+        <div class="actions row">
+            <button id="addKeyButton" class="btn primary" type="button">Add security key</button>
+            <button id="testKeyButton" class="btn ghost" type="button">Test key</button>
+        </div>
+        <button id="logoutButton" class="btn danger-ghost" type="button">Sign out</button>
+    </section>
+
+    <p class="hint">Open this page at <b>http://localhost:5000</b></p>
+</main>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
